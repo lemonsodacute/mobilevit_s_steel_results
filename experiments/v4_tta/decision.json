@@ -1,0 +1,37 @@
+{
+  "validation": {
+    "single": {
+      "non_neu_val_correct": 343,
+      "full_val_correct": 989
+    },
+    "d4_logits": {
+      "non_neu_val_correct": 343,
+      "full_val_correct": 991
+    },
+    "d4_probs": {
+      "non_neu_val_correct": 340,
+      "full_val_correct": 988
+    },
+    "d4_texture": {
+      "non_neu_val_correct": 343,
+      "full_val_correct": 991
+    },
+    "d4_blend": {
+      "non_neu_val_correct": 348,
+      "full_val_correct": 996
+    }
+  },
+  "selected": "d4_blend",
+  "seed_order": [
+    42,
+    123,
+    2026
+  ],
+  "source_commit": "89ef48441d59de203de52c3a16382bffabc85744",
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.32",
+  "opencv": "4.14.0",
+  "device": "Tesla T4",
+  "roi_sha256": "4e60994c52ab705aeecef66f155fba59148763d741621f993f6ff45a3f47237d",
+  "selection": "Max correct on non-NEU validation (378 trials), then full validation (1026), then method order."
+}
