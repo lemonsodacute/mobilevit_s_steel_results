@@ -1,0 +1,36 @@
+{
+  "recipe": "v5_texture_ema",
+  "seeds": [
+    {
+      "seed": 42,
+      "correct": 190,
+      "total": 210,
+      "accuracy_pct": 90.47619047619048,
+      "macro_f1_pct": 90.3692163400027,
+      "best_epoch": 76
+    },
+    {
+      "seed": 123,
+      "correct": 184,
+      "total": 210,
+      "accuracy_pct": 87.61904761904762,
+      "macro_f1_pct": 87.44542219042889,
+      "best_epoch": 29
+    },
+    {
+      "seed": 2026,
+      "correct": 180,
+      "total": 210,
+      "accuracy_pct": 85.71428571428571,
+      "macro_f1_pct": 85.60507605578029,
+      "best_epoch": 47
+    }
+  ],
+  "correct": 554,
+  "trials": 630,
+  "mean_accuracy_pct": 87.93650793650794,
+  "sample_std_pct": 2.3967728365938945,
+  "v4_correct": 544,
+  "delta_pp_vs_v4": 1.5873015873015872,
+  "above_90": false
+}
