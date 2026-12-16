@@ -1,0 +1,18 @@
+{
+  "recipe": "v6_ms_ca_blur_ema",
+  "model": "mobilevit_s_v6",
+  "seed": 123,
+  "epoch": 20,
+  "total_epochs": 80,
+  "platform": "Kaggle",
+  "gpu": "Tesla T4",
+  "train_loss": 0.4749279041001291,
+  "val_loss": 0.4023556576834785,
+  "train_acc": 0.9237878787878788,
+  "val_acc": 0.9619883040935673,
+  "val_f1": 0.9618518510060631,
+  "lr": 0.0009172960141514993,
+  "best_epoch": 20,
+  "best_val_f1": 0.9618518510060631,
+  "is_best_so_far": true
+}
