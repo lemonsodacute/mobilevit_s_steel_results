@@ -1,0 +1,15 @@
+{
+  "source_epoch": {},
+  "base_commit": "720c8cd4bfb916041e3d8418905500a202418869",
+  "code_sha256": "250f56789b272b419ebf58bcffa59b89e4be25899a0edeb3ab5878e1f38fcc29",
+  "recipe": "v7_clean",
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "opencv": "4.14.0",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "devices": 1,
+    "rng_bytes": 16,
+    "torchvision": "0.29.1+cu130"
+  }
+}

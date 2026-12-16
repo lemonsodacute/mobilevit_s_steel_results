@@ -1,5 +1,7 @@
 # MobileViT-S V7 Clean
 
+**Hoàn tất 240/240 epoch trên Tesla T4.** [Báo cáo và biểu đồ](experiments/v7/) · [Notebook đã có kết quả](experiments/v7/13_Results_MobileViT_S_V7_Clean.ipynb) · [Checkpoint](experiments/v7/checkpoints/) · [240 JSON](experiments/v7/histories/) · [Bảy tập](experiments/v7/summary.csv) · [Theo seed](experiments/v7/metrics.csv)
+
 **[Thí nghiệm V7 Clean](experiments/v7/)** · [Notebook huấn luyện](experiments/v7/12_Train_MobileViT_S_V7_Clean_Kaggle.ipynb) · [V6 Clean cố định của nhóm](https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/codex/mobilevit-s-v6/experiments/v6/clean/)
 
 Nhánh này thử nhánh tích chập 7×7 và cổng kết hợp đặc trưng tự học trên giao thức Clean. Mã và kết quả của các phiên bản trước được lưu riêng. Phần bên dưới là tài liệu gốc của V4.

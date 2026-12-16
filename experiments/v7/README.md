@@ -1,5 +1,23 @@
 # MobileViT-S V7 Clean
 
+**Hoàn tất 240/240 epoch trên Tesla T4.** [Báo cáo và biểu đồ](clean/) · [Notebook đã có kết quả](clean/13_Results_MobileViT_S_V7_Clean.ipynb) · [Checkpoint](clean/checkpoints/) · [240 JSON](clean/histories/) · [Bảy tập](clean/summary.csv) · [Theo seed](clean/metrics.csv)
+
+Macro-F1 (%) trung bình ± độ lệch chuẩn mẫu trên ba seed. Chênh lệch tính từ số chưa làm tròn, theo điểm phần trăm.
+
+| Phiên bản | Clean | Glare | Enriched | Blur |
+|---|---:|---:|---:|---:|
+| V6 Clean | 99,08 ± 0,42 | 97,05 ± 0,42 | 85,73 ± 1,45 | 58,82 ± 7,20 |
+| V7 Clean | 99,45 ± 0,48 | 96,95 ± 0,83 | 87,06 ± 1,08 | 55,79 ± 5,05 |
+| V7 trừ V6 | +0,37 | −0,10 | +1,33 | −3,04 |
+
+V7 tăng điểm Enriched ở cả ba seed. Blur giảm ở hai trong ba seed. V7 bỏ sót toàn bộ vết nứt crazing ở cả 7 px và 11 px. Không dùng Blur khi train hoặc chọn checkpoint. Đã đối chiếu cấu hình, manifest và môi trường với V6 Clean.
+
+| Params (M) | MACs (G) theo THOP | Độ trễ Tesla T4 (ms, batch 1) |
+|---:|---:|---:|
+| 6,025 | 1,443 | 12,01 ± 0,08 |
+
+Từ thư mục này chạy `python verify_clean.py` để kiểm tra kết quả. Dùng `python build_report.py` để dựng lại báo cáo từ các tệp đã lưu trong kho. Xem [môi trường](clean/environment.json) và [SHA-256](ARTIFACTS_SHA256.json). Mã huấn luyện được lưu ở commit `cea087f`. Trường commit trong environment.json là mã nền của nhóm.
+
 [Notebook huấn luyện](12_Train_MobileViT_S_V7_Clean_Kaggle.ipynb) · [Mô hình](src/models/mobilevit_s_variants.py) · [Cấu hình](configs/mobilevit_s.yaml) · [Giao thức Clean](src/engine/v7.py) · [Kiểm tra kết quả](verify_clean.py)
 
 Đây là thí nghiệm kiến trúc riêng của Lê Nguyễn Châu Anh. [V6 Clean](../v6/clean/) tại commit `2293f21` vẫn là mốc giữ nguyên kiến trúc theo yêu cầu của nhóm. V7 sử dụng cùng giao thức huấn luyện và đánh giá. Do hai thay đổi được thử cùng lúc, chỉ có thể so sánh hiệu quả chung của chúng.
