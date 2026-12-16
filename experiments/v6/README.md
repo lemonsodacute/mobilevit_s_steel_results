@@ -2,7 +2,22 @@
 
 [Kaggle · V6 Clean](https://www.kaggle.com/code/chuanhlnguyn/mobilevit-s-v6-clean-3-seeds-80-epochs) · [Notebook 09 huấn luyện sạch](09_Train_MobileViT_S_V6_Kaggle.ipynb) · [Cấu hình](configs/mobilevit_s.yaml) · [Trainer](src/engine/trainer.py) · [Kiến trúc](src/models/mobilevit_s_variants.py) · [Bản lưu V6 có học nhòe](https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/428a06d1de40ba25af06e859fb1340136d7db131/experiments/v6)
 
-**Tách hai thí nghiệm.** Notebook 09 và mã huấn luyện hiện tại dành cho V6 Clean. Notebook 10, báo cáo HTML, các checkpoint, lịch sử, bảng CSV và kết quả đánh giá đã có trong thư mục này thuộc V6 có học nhòe. Điểm Blur 99,07% của lượt đó không đại diện cho V6 Clean. Kết quả sạch được xuất riêng từ Kaggle sang `V6_clean_results.zip`.
+[Notebook kết quả](clean/11_Results_MobileViT_S_V6_Clean.ipynb) · [Báo cáo HTML](clean/Bao_cao_MobileViT_S_V6_Clean.html) · [Checkpoint](clean/checkpoints/) · [Lịch sử](clean/histories/) · [Đánh giá](clean/evaluation/) · [Bảy tập](clean/summary.csv) · [Theo seed](clean/metrics.csv) · [Bốn tập](clean/macro_f1.csv)
+
+| Seed | Clean | Glare | Enriched | Blur |
+|---|---:|---:|---:|---:|
+| **Mean ± Std** | **99,08 ± 0,42** | **97,05 ± 0,42** | **85,73 ± 1,45** | **58,82 ± 7,20** |
+| 42 | 99,44% | 96,69% | 84,06% | 58,51% |
+| 123 | 98,62% | 97,51% | 86,54% | 66,17% |
+| 2026 | 99,17% | 96,95% | 86,60% | 51,79% |
+
+Macro-F1 (%) trên sáu lớp. V6 Clean đã chạy đủ 3 × 80 epoch. THOP đo 5,51 triệu tham số và 1,437 G MACs. Độ trễ suy luận trên Tesla T4 với batch 1 đạt 11,42 ± 0,11 ms/ảnh (100 lần làm nóng, 300 lần đo mỗi seed).
+
+V6 Clean chỉ gặp nhòe chuyển động ngang ở bước đánh giá. Với mỗi seed, gộp dự đoán 7 px và 11 px thành 720 lượt trước khi tính Macro-F1. Không lấy trung bình hai điểm riêng. Blur và Glare cùng xuất phát từ 360 ảnh NEU Clean. Enriched gồm 140 ảnh Severstal và 70 ảnh X-SDD.
+
+Blur là tập có mức dao động lớn nhất giữa ba seed. Trong 360 lượt đánh giá ảnh nứt chân chim bị nhòe, mô hình chỉ nhận đúng 8 lượt và nhầm 265 lượt thành vảy cán. Riêng mức 11 px, cả ba seed đều bỏ sót toàn bộ 180 lượt nứt chân chim. Trên Enriched, ba lớp rỗ, mảng và xước chiếm 77 trong 89 lượt sai. Nên kiểm tra khả năng giữ nét mảnh và các cặp nhầm này trên validation trước khi thử cải tiến tiếp theo.
+
+**Tách hai thí nghiệm.** Dùng thư mục [clean/](clean/) cho bảng so sánh chung. Các tệp trực tiếp ở thư mục V6 như notebook 10, HTML, checkpoints/, histories/ và summary.csv thuộc lượt cũ có học nhòe. Notebook 09 dùng để huấn luyện lại V6 Clean.
 
 ## Chạy sạch trên Kaggle
 
