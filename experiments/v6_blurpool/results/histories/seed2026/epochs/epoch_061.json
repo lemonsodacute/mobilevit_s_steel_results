@@ -1,0 +1,19 @@
+{
+  "recipe": "v6_clean_bp",
+  "blurpool": "binomial5_stem_binomial3_stages",
+  "model": "mobilevit_s_v6_bp",
+  "seed": 2026,
+  "epoch": 61,
+  "total_epochs": 80,
+  "platform": "Kaggle",
+  "gpu": "Tesla T4",
+  "train_loss": 0.24742118284557804,
+  "val_loss": 0.3340779208300406,
+  "train_acc": 0.9993939393939394,
+  "val_acc": 0.9707602339181286,
+  "val_f1": 0.970703933747412,
+  "lr": 0.00017378034985236535,
+  "best_epoch": 46,
+  "best_val_f1": 0.9766061500101415,
+  "is_best_so_far": false
+}
