@@ -1,3 +1,11 @@
+# MobileViT-S V7 Clean
+
+**[Thí nghiệm V7 Clean](experiments/v7/)** · [Notebook huấn luyện](experiments/v7/12_Train_MobileViT_S_V7_Clean_Kaggle.ipynb) · [V6 Clean cố định của nhóm](https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/codex/mobilevit-s-v6/experiments/v6/clean/)
+
+Nhánh này thử nhánh tích chập 7×7 và cổng kết hợp đặc trưng tự học trên giao thức Clean. Mã và kết quả của các phiên bản trước được lưu riêng. Phần bên dưới là tài liệu gốc của V4.
+
+---
+
 # MobileViT-S V4 · Đa tỉ lệ và SE
 
 [Notebook có sẵn kết quả](notebooks/06_Train_MobileViT_S_V4_Kaggle_BaoCao.ipynb) · [Tải báo cáo HTML](https://github.com/lemonsodacute/mobilevit_s_steel_results/raw/refs/heads/main/Bao_cao_MobileViT_S_V4.html) · [Phân tích theo lớp](REPORT_MOBILEVIT_S_V4.md) · [So sánh theo seed](tables/paired.csv)
