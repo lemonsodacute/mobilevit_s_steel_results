@@ -36,7 +36,7 @@ def export_records(root, final=False, colab=None):
             diff = h["val_f1"][i] - h["val_f1"][best]
             if diff > 1e-5 or (abs(diff) <= 1e-5 and h["val_loss"][i] < h["val_loss"][best]):
                 best = i
-            item = dict(recipe="v6_ms_ca_blur_ema", model="mobilevit_s_v6", seed=seed, epoch=i+1, total_epochs=80,
+            item = dict(recipe="v6_clean", model="mobilevit_s_v6", seed=seed, epoch=i+1, total_epochs=80,
                         platform="Colab" if i < from_colab else "Kaggle", gpu="Tesla T4",
                         **{k:h[k][i] for k in keys[:-1]}, lr=h["lrs"][i],
                         best_epoch=best+1, best_val_f1=h["val_f1"][best], is_best_so_far=(i==best))

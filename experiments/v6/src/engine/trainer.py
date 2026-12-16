@@ -22,7 +22,7 @@ from src.engine.epoch_checkpoint import (
     FORMAT, HISTORY_KEYS, capture_rng, export_epoch, load_last, restore_rng, save_torch,
 )
 from src.models.factory import build_model
-from src.engine.v6 import EMA, augment, RECIPE, TrainViews
+from src.engine.v6 import RECIPE
 
 
 def seed_everything(seed: int) -> None:
@@ -100,8 +100,6 @@ def _train_one_epoch(
     device: torch.device,
     cuda_avail: bool,
     grad_clip_norm: float,
-    microbatch_size: int | None = None,
-    ema=None,
 ) -> tuple[float, float, bool]:
     """Run one training epoch with AMP autocast, grad clipping, and step tracking."""
     model.train()
@@ -110,27 +108,17 @@ def _train_one_epoch(
     total_samples = 0
     stepped_in_epoch = False
 
-    for images, targets, weights in loader:
-        # The denominator is shared across microbatches for 16+16 OOM recovery.
-        weights = weights / weights.mean()
+    for images, targets in loader:
         optimizer.zero_grad(set_to_none=True)
-        # Keep the original shuffled batch and update once, even for a short final batch.
-        count = images.size(0)
-        chunk = microbatch_size or count
-        for start in range(0, count, chunk):
-            x = images[start:start + chunk].to(device, non_blocking=cuda_avail)
-            x = augment(x)
-            y = targets[start:start + chunk].to(device, non_blocking=cuda_avail)
-            with torch.amp.autocast("cuda", enabled=cuda_avail):
-                logits = model(x)
-                per_image = nn.functional.cross_entropy(
-                    logits, y, label_smoothing=criterion.label_smoothing, reduction="none")
-                loss = (per_image * weights[start:start + chunk].to(device)).mean()
-            scaled_loss = loss if len(y) == count else loss * (len(y) / count)
-            scaler.scale(scaled_loss).backward()
-            total_loss += float(loss.item()) * len(y)
-            total_correct += int((logits.argmax(dim=1) == y).sum().item())
-            total_samples += len(y)
+        x = images.to(device, non_blocking=cuda_avail)
+        y = targets.to(device, non_blocking=cuda_avail)
+        with torch.amp.autocast("cuda", enabled=cuda_avail):
+            logits = model(x)
+            loss = criterion(logits, y)
+        scaler.scale(loss).backward()
+        total_loss += float(loss.item()) * len(y)
+        total_correct += int((logits.argmax(dim=1) == y).sum().item())
+        total_samples += len(y)
         if grad_clip_norm > 0:
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
@@ -139,7 +127,6 @@ def _train_one_epoch(
         scaler.update()
         if scaler.get_scale() >= scale_before:
             stepped_in_epoch = True
-            ema.update()
 
     return total_loss / total_samples, total_correct / total_samples, stepped_in_epoch
 
@@ -191,7 +178,6 @@ def run_experiment(
     *,
     resume: bool = False,
     stop_after_epoch: int | None = None,
-    microbatch_size: int | None = None,
 ) -> dict[str, Any]:
     """Optionally persist each epoch. A pause never changes the planned LR schedule."""
     if "manifest_dir" not in config or not config["manifest_dir"]:
@@ -267,12 +253,12 @@ def run_experiment(
     cuda_avail = device.type == "cuda"
 
     train_ds = loaders["train"].dataset
-    train_ds.train_views = TrainViews(train_ds)
+    if len(train_ds) != 6600:
+        raise ValueError("Expected 6600 offline training samples")
     model_kwargs = _resolve_model_kwargs(model_name, config)
     model = build_model(model_name, **model_kwargs).to(device)
 
     assert config["recipe"] == RECIPE
-    ema = EMA(model)
     criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -319,7 +305,6 @@ def run_experiment(
         if state["metadata"] != metadata:
             raise ValueError("Model, class order, seed or train normalization changed")
         model.load_state_dict(state["model_state_dict"], strict=True)
-        ema.restore(state)
         optimizer.load_state_dict(state["optimizer_state_dict"])
         scheduler.load_state_dict(state["scheduler_state_dict"])
         if cuda_avail:
@@ -348,11 +333,9 @@ def run_experiment(
             device=device,
             cuda_avail=cuda_avail,
             grad_clip_norm=grad_clip_norm,
-            microbatch_size=microbatch_size, ema=ema,
         )
-        winner = ema.validation_model()
         val_loss, val_acc, val_f1 = _evaluate_epoch(
-            model=winner,
+            model=model,
             loader=loaders["val"] if limit is None else islice(loaders["val"], limit),
             criterion=criterion,
             device=device,
@@ -393,7 +376,7 @@ def run_experiment(
                 "best_epoch": int(best_epoch),
                 "val_macro_f1": float(best_val_f1),
                 "model_state_dict": {
-                    k: v.detach().to("cpu", copy=True) for k, v in winner.state_dict().items()
+                    k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()
                 },
             }
             if not persistent:
@@ -406,7 +389,6 @@ def run_experiment(
             payload = {
                 "format": FORMAT, "config": config, "metadata": metadata, "epoch": epoch,
                 "model_state_dict": model.state_dict(),
-                "ema_state_dict": winner.state_dict(), "ema_steps": ema.steps,
                 "optimizer_state_dict": optimizer.state_dict(),
                 "scheduler_state_dict": scheduler.state_dict(),
                 "scaler_state_dict": scaler.state_dict(),

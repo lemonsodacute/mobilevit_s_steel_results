@@ -1,5 +1,7 @@
 # MobileViT-S V6 · Macro-F1 trên bốn tập đánh giá
 
+**Dữ liệu lịch sử · V6 có học nhòe.** Các số dưới đây thuộc thí nghiệm cũ. Không dùng chúng làm kết quả V6 Clean.
+
 Mỗi seed được chấm riêng bằng Macro-F1 của sáu lớp. Bảng ghi phần trăm, trung bình và độ lệch chuẩn mẫu của ba seed 42, 123 và 2026. Các phép tính dùng số chưa làm tròn.
 
 | Seed | Clean | Glare | Enriched | Blur |

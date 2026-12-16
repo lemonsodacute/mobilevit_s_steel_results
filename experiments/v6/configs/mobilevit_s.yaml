@@ -19,3 +19,17 @@ cache_in_ram: false
 use_enriched_train: true
 use_offline_aug: true
 dropout: 0.2
+recipe:
+  name: v6_clean
+  blur_probability: 0.0
+  source_weights:
+    neu_det: 1.0
+    severstal: 1.0
+    xsdd: 1.0
+  flip_horizontal: 0.0
+  flip_vertical: 0.0
+  transpose: 0.0
+  crop_probability: 0.0
+  contrast: 0.0
+  ema_decay: 0.0
+  selection: model validation macro-F1, then lower validation loss

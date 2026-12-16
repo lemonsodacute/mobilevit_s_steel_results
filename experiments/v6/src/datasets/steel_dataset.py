@@ -295,8 +295,6 @@ class SteelDefectDataset(Dataset):
     ) -> tuple[torch.Tensor, torch.Tensor] | list[tuple[torch.Tensor, int]]:
         """Vectorized batch fetch from RAM cache, falling back to per-item loading if uncached."""
         idx_list = list(indices)
-        if hasattr(self, "train_views"):
-            return self.train_views.fetch(idx_list)
         if self.cached_images is None:
             return [self[i] for i in idx_list]
 
