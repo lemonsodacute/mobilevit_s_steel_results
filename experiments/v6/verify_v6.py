@@ -12,6 +12,7 @@ import torch
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from src.models.mobilevit_s_variants import MobileViTSVariant
+from macro_f1 import SEEDS, team_csv, team_scores
 
 
 def read(path):
@@ -30,6 +31,10 @@ def verify():
     assert cfg["epochs"] == 80 and cfg["seeds"] == [42, 123, 2026]
     assert cfg["recipe"]["name"] == "v6_ms_ca_blur_ema"
     assert cfg["code_sha256"] == "a2b517aaa75041be58bf765df962dceaf3554dd203fe5df86a4cd9fa7e0da497"
+    reports = [read(f"evaluation/mobilevit_s_v6_seed{s}_evaluation.json") for s in SEEDS]
+    scores = team_scores(reports)
+    assert team_csv(scores) == (ROOT / "macro_f1.csv").read_text(encoding="utf-8")
+    print("PASS | Macro-F1 (%)", {k: round(v, 2) for k, v in scores["mean"].items()})
     rows = read("histories/all_epochs.json")
     assert len(rows) == 240
     summary = read("v6_accuracy.json")
@@ -91,9 +96,9 @@ def verify():
         assert math.isclose(expected["mean_accuracy_pct"], 100*sum(values)/trials)
         assert math.isclose(expected["sample_std_pct"], statistics.stdev(100*c/n for c in values))
         assert (10*sum(values) > 9*trials) == expected["above_90"]
-        print(name, values, f"{100*sum(values)/trials:.4f}%")
+
     assert summary["all_above_90"] == all(r["above_90"] for r in summary["splits"].values())
-    print("PASS | 240 JSON records, histories, EMA winners and accuracy verified")
+    print("PASS | 240 JSON records, histories, EMA winners and archived accuracy verified")
 
 
 if __name__ == "__main__":

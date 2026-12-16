@@ -1,6 +1,28 @@
-# MobileViT-S trên sáu lớp khuyết tật bề mặt thép
+# MobileViT-S V6 · Macro-F1 trên bốn tập đánh giá
 
-V6 · Nhánh đa tỉ lệ + SE và Coordinate Attention. Kết hợp trung bình và độ lệch chuẩn đặc trưng từ ba tầng. Train có nhòe 7/11 px và trọng số loss theo nguồn. Chọn EMA bằng validation.
+Mỗi seed được chấm riêng bằng Macro-F1 của sáu lớp. Bảng ghi phần trăm, trung bình và độ lệch chuẩn mẫu của ba seed 42, 123 và 2026. Các phép tính dùng số chưa làm tròn.
+
+| Seed | Clean | Glare | Enriched | Blur |
+|---|---:|---:|---:|---:|
+| **Trung bình** | **99,26%** | **97,41%** | **89,55%** | **99,07%** |
+| 42 | 99,44% | 96,67% | 89,91% | 99,30% |
+| 123 | 99,17% | 97,78% | 89,47% | 99,17% |
+| 2026 | 99,16% | 97,78% | 89,27% | 98,75% |
+| Độ lệch chuẩn mẫu | 0,16% | 0,64% | 0,32% | 0,29% |
+
+Clean gồm 360 ảnh NEU. Glare là 360 bản tạo chói từ các ảnh Clean. Enriched gồm 140 ảnh Severstal và 70 ảnh X-SDD. Blur gồm 720 bản nhòe từ cùng 360 ảnh Clean. Do các tập có chung ảnh gốc, không lấy trung bình bốn cột để xếp hạng.
+
+## Cách đọc điểm Blur
+
+Với mỗi seed, gộp 360 dự đoán nhòe 7 px và 360 dự đoán nhòe 11 px thành một ma trận nhầm lẫn. Từ ma trận này, tính F1 từng lớp rồi lấy trung bình sáu lớp. Cuối cùng lấy trung bình Macro-F1 của ba seed. Cách tính này khác với lấy trung bình hai điểm F1 riêng của 7 px và 11 px.
+
+V6 tạo nhòe chuyển động ngang trên ảnh train với xác suất 36% (18% cho 7 px, 18% cho 11 px), trước khi tính lại CLAHE và Sobel. Phép chuyển vị tiếp theo có thể đổi hướng nhòe. Loại nhòe và hai độ dài ban đầu trùng với Test_Blur. Ảnh test được giữ riêng và không dùng để cập nhật trọng số hoặc chọn checkpoint.
+
+Điểm Blur 99,07% phản ánh khả năng xử lý dạng nhiễu đã gặp khi học. Khi so sánh, cần tách V6 khỏi nhóm huấn luyện sạch và ghi riêng các mô hình học với Gaussian hoặc defocus. Chênh lệch phản ánh cả kiến trúc lẫn cách huấn luyện. Kết quả test của các phiên bản trước đã gợi ý cải tiến V6, nên cần một tập độc lập để kiểm chứng khả năng xử lý nhiễu mới.
+
+## Kiến trúc và huấn luyện
+
+V6 kết hợp nhánh đa tỉ lệ, SE, Coordinate Attention và đặc trưng từ ba tầng. Trong lúc học, mô hình dùng tăng cường dữ liệu trực tuyến, EMA với hệ số tối đa 0,995 và trọng số loss theo nguồn (NEU 1, Severstal và X-SDD 1,7).
 
 Các khối MV2 mở rộng số kênh, dùng tích chập theo từng kênh để nhận dạng kết cấu cục bộ
 rồi chiếu về số kênh thấp hơn. Trong khối MobileViT, tích chập 3 × 3 và 1 × 1 tạo bản đồ
@@ -10,27 +32,7 @@ Fold khôi phục bố cục không gian. Khối ghép kết quả với đặc 
 tích chập để kết hợp thông tin cục bộ với ngữ cảnh toàn ảnh. Sau pooling, vector
 640 chiều đi vào bộ phân loại sáu lớp.
 
-Mỗi seed khởi tạo ngẫu nhiên và học 80 epoch trên 6.600 ảnh sau tăng cường từ 1.938 ROI
-gốc. Ba kênh gồm ảnh xám, CLAHE và độ lớn gradient Sobel. Cả ba lượt dùng batch vật lý 32. Các cặp seed → epoch
-được chọn theo Macro-F1 validation là 42 → 66, 123 → 70, 2026 → 40. Bảng ghi trung bình ± độ lệch chuẩn mẫu
-trên cùng các tập ảnh qua ba seed. Độ lệch chuẩn phản ánh biến thiên giữa lần huấn luyện.
-
-| Tập test | Accuracy (%) | Macro-F1 (%) |
-|---|---:|---:|
-| NEU sạch | 99.26 ± 0.16 | 99.26 ± 0.16 |
-| Enriched | 89.68 ± 0.27 | 89.55 ± 0.32 |
-| Nhòe 7 px | 99.26 ± 0.32 | 99.26 ± 0.32 |
-| Nhòe 11 px | 98.89 ± 0.28 | 98.89 ± 0.28 |
-| Nhòe gộp | 99.07 ± 0.29 | 99.07 ± 0.29 |
-| Chói | 97.41 ± 0.64 | 97.41 ± 0.64 |
-
-Macro-F1 cao nhất trên **Nhòe 7 px**, thấp nhất trên **Enriched**.
-Chênh lệch giữa nhòe gộp và NEU sạch là -0.18 điểm phần trăm.
-Khi độ dài nhòe chuyển từ 7 lên 11 px, mức thay đổi là -0.37 điểm.
-Nhòe có thể làm mất biên nhỏ trong kênh Sobel. Cần thí nghiệm loại bỏ từng kênh để
-xác định mức đóng góp của chúng. Enriched gồm 140 ROI Severstal và 70 ảnh X-SDD.
-Nhòe và chói được tạo từ cùng 360 ảnh NEU sạch. Nhòe gộp chứa cả hai mức nhòe,
-nên không lấy trung bình chung sáu dòng để xếp hạng.
+Ba lượt huấn luyện từ đầu trên 6.600 mẫu, mỗi lượt 80 epoch, batch 32, AMP FP16 trên Tesla T4. Chọn trọng số EMA theo Macro-F1 trên 342 ảnh validation, ưu tiên loss thấp hơn khi hòa. Epoch tốt nhất lần lượt là 66, 70 và 40. Chỉ đánh giá test sau khi đã chốt cả ba checkpoint. Tập train được tăng cường từ 1.938 ROI gốc. Ba kênh đầu vào là ảnh xám, CLAHE và độ lớn gradient Sobel.
 
 ## Lỗi từng lớp trên tập Enriched
 
@@ -45,3 +47,5 @@ qua cả ba seed. Mỗi ảnh được đánh giá ba lần.
 | pitted_surface | 82.42 | scratches | 15 / 105 |
 | rolled-in_scale | 98.14 | Không có | 0 / 105 |
 | scratches | 77.10 | patches | 12 / 105 |
+
+Enriched có Macro-F1 thấp nhất, đạt 89,55%. Trong 65 lượt dự đoán sai của ba seed, có 24 lượt thuộc lớp xước, 23 lượt rỗ và 14 lượt mảng. Riêng rỗ và xước bị nhầm qua lại 24 lượt. Đây là các lớp cần xem lại trên train và validation.
