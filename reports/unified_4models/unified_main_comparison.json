@@ -1,0 +1,24 @@
+[
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "seeds": 3,
+    "params_m": 5.5213,
+    "macs_g": 1.4873,
+    "file_mb": 21.37,
+    "gpu_ms_mean": 12.7,
+    "cpu_ms_mean": 71.196,
+    "val_f1_mean": 98.05,
+    "val_f1_std": 0.16,
+    "neu_clean_f1_mean": 99.26,
+    "neu_clean_f1_std": 0.32,
+    "enriched_f1_mean": 89.58,
+    "enriched_f1_std": 2.69,
+    "blur_7px_f1_mean": 73.87,
+    "blur_11px_f1_mean": 53.46,
+    "blur_f1_mean": 64.14,
+    "blur_f1_std": 6.53,
+    "glare_f1_mean": 98.33,
+    "glare_f1_std": 0.55
+  }
+]

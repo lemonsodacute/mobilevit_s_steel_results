@@ -1,0 +1,338 @@
+[
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "crazing",
+    "f1_mean": 97.96,
+    "f1_std": 0.49
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "inclusion",
+    "f1_mean": 99.12,
+    "f1_std": 0.01
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "patches",
+    "f1_mean": 97.94,
+    "f1_std": 0.51
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "pitted_surface",
+    "f1_mean": 97.09,
+    "f1_std": 1.03
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 99.71,
+    "f1_std": 0.5
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "val",
+    "class_name": "scratches",
+    "f1_mean": 96.48,
+    "f1_std": 0.95
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "crazing",
+    "f1_mean": 100.0,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "inclusion",
+    "f1_mean": 98.07,
+    "f1_std": 0.48
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "patches",
+    "f1_mean": 100.0,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "pitted_surface",
+    "f1_mean": 98.3,
+    "f1_std": 0.86
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 99.72,
+    "f1_std": 0.48
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_neu_clean",
+    "class_name": "scratches",
+    "f1_mean": 99.45,
+    "f1_std": 0.48
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "crazing",
+    "f1_mean": 92.69,
+    "f1_std": 3.03
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "inclusion",
+    "f1_mean": 99.07,
+    "f1_std": 1.6
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "patches",
+    "f1_mean": 89.18,
+    "f1_std": 2.45
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "pitted_surface",
+    "f1_mean": 78.02,
+    "f1_std": 6.72
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 100.0,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_enriched",
+    "class_name": "scratches",
+    "f1_mean": 78.53,
+    "f1_std": 3.55
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "crazing",
+    "f1_mean": 18.26,
+    "f1_std": 15.03
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "inclusion",
+    "f1_mean": 88.12,
+    "f1_std": 0.74
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "patches",
+    "f1_mean": 87.27,
+    "f1_std": 12.93
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "pitted_surface",
+    "f1_mean": 79.93,
+    "f1_std": 11.15
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 72.19,
+    "f1_std": 4.57
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_7px",
+    "class_name": "scratches",
+    "f1_mean": 97.46,
+    "f1_std": 0.85
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "crazing",
+    "f1_mean": 0.0,
+    "f1_std": 0.0
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "inclusion",
+    "f1_mean": 68.51,
+    "f1_std": 6.77
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "patches",
+    "f1_mean": 57.75,
+    "f1_std": 32.14
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "pitted_surface",
+    "f1_mean": 42.04,
+    "f1_std": 9.1
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 58.49,
+    "f1_std": 4.45
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur_11px",
+    "class_name": "scratches",
+    "f1_mean": 94.0,
+    "f1_std": 2.18
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "crazing",
+    "f1_mean": 9.79,
+    "f1_std": 8.27
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "inclusion",
+    "f1_mean": 76.96,
+    "f1_std": 4.47
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "patches",
+    "f1_mean": 74.47,
+    "f1_std": 20.45
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "pitted_surface",
+    "f1_mean": 62.68,
+    "f1_std": 9.12
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 65.2,
+    "f1_std": 3.52
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_blur",
+    "class_name": "scratches",
+    "f1_mean": 95.75,
+    "f1_std": 1.24
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "crazing",
+    "f1_mean": 98.35,
+    "f1_std": 0.83
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "inclusion",
+    "f1_mean": 97.54,
+    "f1_std": 1.39
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "patches",
+    "f1_mean": 97.74,
+    "f1_std": 0.49
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "pitted_surface",
+    "f1_mean": 97.48,
+    "f1_std": 0.83
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "rolled-in_scale",
+    "f1_mean": 99.72,
+    "f1_std": 0.49
+  },
+  {
+    "model_key": "mobilevit_s_v8",
+    "model": "MobileViT-S V8 Clean",
+    "split": "test_glare",
+    "class_name": "scratches",
+    "f1_mean": 99.17,
+    "f1_std": 0.83
+  }
+]

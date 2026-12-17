@@ -1,0 +1,26 @@
+[
+  {
+    "split": "train_aug",
+    "rows": 6600,
+    "origins": 1938,
+    "pixel_hashes": 6599
+  },
+  {
+    "split": "val",
+    "rows": 342,
+    "origins": 342,
+    "pixel_hashes": 342
+  },
+  {
+    "split": "test_neu_clean",
+    "rows": 360,
+    "origins": 360,
+    "pixel_hashes": 360
+  },
+  {
+    "split": "test_enriched",
+    "rows": 210,
+    "origins": 210,
+    "pixel_hashes": 210
+  }
+]

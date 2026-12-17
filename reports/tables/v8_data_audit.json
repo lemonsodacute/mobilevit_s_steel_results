@@ -1,0 +1,74 @@
+{
+  "locked_csv": 11,
+  "partitions": {
+    "train_aug": {
+      "rows": 6600,
+      "origins": 1938,
+      "pixel_hashes": 6599
+    },
+    "val": {
+      "rows": 342,
+      "origins": 342,
+      "pixel_hashes": 342
+    },
+    "test_neu_clean": {
+      "rows": 360,
+      "origins": 360,
+      "pixel_hashes": 360
+    },
+    "test_enriched": {
+      "rows": 210,
+      "origins": 210,
+      "pixel_hashes": 210
+    }
+  },
+  "overlaps": {
+    "train_aug/val": {
+      "origins": 0,
+      "pixels": 0
+    },
+    "train_aug/test_neu_clean": {
+      "origins": 0,
+      "pixels": 0
+    },
+    "train_aug/test_enriched": {
+      "origins": 0,
+      "pixels": 0
+    },
+    "val/test_neu_clean": {
+      "origins": 0,
+      "pixels": 0
+    },
+    "val/test_enriched": {
+      "origins": 0,
+      "pixels": 0
+    },
+    "test_neu_clean/test_enriched": {
+      "origins": 0,
+      "pixels": 0
+    }
+  },
+  "within_duplicates": {
+    "train_aug": [
+      [
+        {
+          "origin_id": "neu_patches_0003",
+          "label": "patches",
+          "tag": "raw"
+        },
+        {
+          "origin_id": "neu_patches_0007",
+          "label": "patches",
+          "tag": "raw"
+        }
+      ]
+    ],
+    "val": [],
+    "test_neu_clean": [],
+    "test_enriched": []
+  },
+  "review": [],
+  "screen": "D4, NCC >=0.95 at 32 and 224. Flag fine texture NCC >=0.90.",
+  "candidates": 1035,
+  "max_texture_correlation": 0.07643662393093109
+}

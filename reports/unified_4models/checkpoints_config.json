@@ -1,0 +1,28 @@
+{
+  "mobilevit_s_v8": [
+    {
+      "seed": 42,
+      "path": "checkpoints/mobilevit_s_v8_seed42_best.pth",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2
+      }
+    },
+    {
+      "seed": 123,
+      "path": "checkpoints/mobilevit_s_v8_seed123_best.pth",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2
+      }
+    },
+    {
+      "seed": 2026,
+      "path": "checkpoints/mobilevit_s_v8_seed2026_best.pth",
+      "model_kwargs": {
+        "num_classes": 6,
+        "dropout": 0.2
+      }
+    }
+  ]
+}
