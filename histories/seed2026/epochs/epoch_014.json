@@ -1,24 +1,25 @@
 {
-  "recipe": "v8_clean",
+  "recipe": "v9_clean",
+  "drop_path": 0.05,
   "repmsdw_stages": [
     2,
     3,
     4
   ],
   "blurpool": "binomial5_stem_binomial3_stages",
-  "model": "mobilevit_s_v8",
+  "model": "mobilevit_s_v9",
   "seed": 2026,
   "epoch": 14,
   "total_epochs": 80,
   "platform": "Kaggle",
   "gpu": "Tesla T4",
-  "train_loss": 0.320410101702719,
-  "val_loss": 0.47873207072765506,
-  "train_acc": 0.9754545454545455,
+  "train_loss": 0.32963113589720294,
+  "val_loss": 0.46068887264407865,
+  "train_acc": 0.9712121212121212,
   "val_acc": 0.9122807017543859,
-  "val_f1": 0.913059119452742,
+  "val_f1": 0.9123309457031935,
   "lr": 0.0009724663032675532,
-  "best_epoch": 11,
-  "best_val_f1": 0.9647923353743825,
+  "best_epoch": 13,
+  "best_val_f1": 0.9738474343180904,
   "is_best_so_far": false
 }

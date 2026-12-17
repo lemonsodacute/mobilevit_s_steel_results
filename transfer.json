@@ -1,8 +1,8 @@
 {
   "source_epoch": {},
   "base_commit": "720c8cd4bfb916041e3d8418905500a202418869",
-  "code_sha256": "dc0b94f024f0e1e5d053a82dcf7b52155f5880d01e307006a461f071aff5f45e",
-  "recipe": "v8_clean",
+  "code_sha256": "5180eef13db1c1b29f9529db7c27e74bc3ad324f25b2cffb967104aa5837f258",
+  "recipe": "v9_clean",
   "environment": {
     "torch": "2.14.1+cu130",
     "opencv": "4.14.0",

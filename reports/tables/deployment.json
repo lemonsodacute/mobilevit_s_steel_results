@@ -1,0 +1,46 @@
+[
+  {
+    "model": "V8",
+    "deploy": false,
+    "params_m": 5.521284,
+    "macs_g": 1.487290832,
+    "seed42_ms": 12.5269,
+    "seed123_ms": 12.6188,
+    "seed2026_ms": 12.6634,
+    "mean_ms": 12.603,
+    "std_ms": 0.0696
+  },
+  {
+    "model": "V8",
+    "deploy": true,
+    "params_m": 5.510532,
+    "macs_g": 1.483071344,
+    "seed42_ms": 11.8192,
+    "seed123_ms": 11.6812,
+    "seed2026_ms": 11.6877,
+    "mean_ms": 11.7294,
+    "std_ms": 0.0779
+  },
+  {
+    "model": "V9",
+    "deploy": false,
+    "params_m": 5.521284,
+    "macs_g": 1.487290832,
+    "seed42_ms": 12.7307,
+    "seed123_ms": 13.8443,
+    "seed2026_ms": 12.93,
+    "mean_ms": 13.1683,
+    "std_ms": 0.5938
+  },
+  {
+    "model": "V9",
+    "deploy": true,
+    "params_m": 5.510532,
+    "macs_g": 1.483071344,
+    "seed42_ms": 12.0322,
+    "seed123_ms": 12.0783,
+    "seed2026_ms": 12.0301,
+    "mean_ms": 12.0469,
+    "std_ms": 0.0272
+  }
+]

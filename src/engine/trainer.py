@@ -22,7 +22,7 @@ from src.engine.epoch_checkpoint import (
     FORMAT, HISTORY_KEYS, capture_rng, export_epoch, load_last, restore_rng, save_torch,
 )
 from src.models.factory import build_model
-from src.engine.v8 import RECIPE
+from src.engine.v9 import RECIPE
 
 
 def seed_everything(seed: int) -> None:

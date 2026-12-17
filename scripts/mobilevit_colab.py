@@ -25,7 +25,7 @@ from src.datasets.roi_extractor import verify_all
 from src.datasets.steel_dataset import SteelDefectDataset, build_dataloaders
 from src.engine.epoch_checkpoint import atomic_file, export_epoch, load_last, save_json
 from src.engine.trainer import run_experiment
-from src.engine.v8 import RECIPE
+from src.engine.v9 import RECIPE
 from src.evaluation.metrics import evaluate_checkpoint
 from src.evaluation.plots import plot_confusion_matrices, plot_learning_curves
 from src.models.mobilevit_s_variants import VARIANTS
@@ -70,9 +70,9 @@ def experiment_config(smoke: bool, variant: str = "v1") -> dict:
         torch=str(torch.__version__), timm=str(timm.__version__), opencv=cv2.__version__,
     )
     # Cache uint8 inputs in host RAM only on Kaggle, reusing the same train-only statistics.
-    if variant != "v8":
-        raise ValueError("V8 requires mobilevit_s_v8")
-    cfg.update(recipe=RECIPE, code_sha256=(ROOT / "V8_SHA256").read_text().strip())
+    if variant != "v9":
+        raise ValueError("V9 requires mobilevit_s_v9")
+    cfg.update(recipe=RECIPE, code_sha256=(ROOT / "V9_SHA256").read_text().strip())
     if smoke:
         cfg.update(epochs=2, smoke_batches=2)
     return cfg
@@ -140,6 +140,9 @@ def evaluate(directory: Path, cfg: dict) -> None:
         report["macs_g"] = report.pop("flops_g")
     report["recipe"] = cfg["recipe"]
     report["latency_batch_size"] = 1
+    report["deploy"] = False
+    from v9_deploy import evaluate_deploy
+    evaluate_deploy(directory, loaders, report)
     export_report(report, state["history"], directory)
 
 

@@ -1,20 +1,27 @@
-# MobileViT-S V8 Clean cho phân loại khuyết tật bề mặt thép
+# MobileViT-S V9 Clean cho phân loại khuyết tật bề mặt thép
 
 **Lê Nguyễn Châu Anh** · 6 lớp · 3 seed × 80 epoch · Kaggle Tesla T4
 
 [![Demo trên Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lemonsodacute/mobilevit_s_steel_results/blob/main/notebooks/02_Demo_Upload_Inspect.ipynb)
 [![Train trên Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/lemonsodacute/mobilevit_s_steel_results/blob/main/notebooks/01_Train_Pipeline.ipynb)
+[![Kết quả trên Colab](https://img.shields.io/badge/Colab-Results_V9-14675e)](https://colab.research.google.com/github/lemonsodacute/mobilevit_s_steel_results/blob/main/notebooks/03_Results_MobileViT_S_V9.ipynb)
 [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Xem kết quả ba seed](notebooks/03_Results_MobileViT_S_V8.ipynb) · [Báo cáo PDF](reports/Bao_Cao_Do_An.pdf) · [Word](reports/ML_report_final.docx) · [Đọc trên GitHub](reports/Bao_Cao_Do_An.md) · [Bảng cho nhóm](reports/unified_4models/)
+[Xem kết quả V9 đã chạy](notebooks/03_Results_MobileViT_S_V9.ipynb) · [Báo cáo](reports/Bao_Cao_Do_An.md) · [Tệp cho nhóm](reports/unified_4models/) · [V8 đã lưu](experiments/v8_clean/)
 
-V8 dùng [RepMSDW của Kiên](NOTICE.md) ở ba tầng cuối của V6 BlurPool. **Blur gộp đạt 64,14 ± 6,53% Macro-F1**, tăng 2,91 điểm phần trăm so với V6 BlurPool. Enriched giảm 1,19 điểm. Hai seed vượt 65% trên Blur nhưng trung bình ba seed còn thấp hơn mục tiêu 0,86 điểm.
+**V9 đạt 91,88% Macro-F1 trên Enriched**, tăng 2,30 điểm phần trăm so với V8. Clean và Glare cũng tăng. Trên 720 ảnh Blur, V9 đạt **63,65 ± 4,13%**, giảm 0,49 điểm và còn thiếu 1,35 điểm để đạt 65%. Cả hai phiên bản đều được chấm trên cùng ba seed.
 
-![Kiến trúc MobileViT-S V8 Clean](reports/figures/fig01_architecture_overview.png)
+## 1. Kiến trúc và dữ liệu
 
-## 1. Kết quả theo giao thức Clean
+- **Một thay đổi so với V8.** V9 thêm DropPath 0,05 sau phép chiếu của nhánh dư đa tỉ lệ tại stages 2, 3 và 4. Trong lúc train, mỗi mẫu có 5% khả năng bỏ qua nhánh này ở mỗi khối. Đường tắt vẫn truyền đặc trưng. DropPath tắt khi suy luận.
+- **Mô hình.** Giữ MobileViT-S, BlurPool, [RepMSDW của Kiên](NOTICE.md), SE, ResCA và nhánh ghép trung bình cùng độ lệch chuẩn từ ba tầng. Đầu phân loại có sáu lớp. [Xem thiết kế](DESIGN.md).
+- **Dữ liệu.** Dùng 6.600 mẫu train_aug của NEU-DET, Severstal và X-SDD từ [bộ ROI của nhóm](https://github.com/codebypython/vision-attention-ml/releases/tag/v1.0.0). Ba kênh gồm ảnh xám, CLAHE và biên Sobel sau lọc song phương. [Kiểm tra dữ liệu](reports/tables/v9_data_audit.json) ghi nhận một cặp trùng pixel trong train, không có trùng chéo giữa train, validation, Clean và Enriched.
 
-Macro-F1 (%) trên sáu lớp, trung bình ± độ lệch chuẩn mẫu của ba seed. Mỗi lần chạy dùng 6.600 mẫu train_aug, batch 32, khởi tạo ngẫu nhiên và cùng manifest. Tắt tăng cường trực tuyến, BlurAug và EMA. Ba nguồn dùng cùng trọng số. Chọn checkpoint bằng validation.
+![Kiến trúc MobileViT-S V9 Clean](reports/figures/fig01_architecture_overview.png)
+
+## 2. Kết quả theo giao thức Clean
+
+Macro-F1 (%) trên sáu lớp, trung bình ± độ lệch chuẩn mẫu (ddof = 1) của các seed 42, 123 và 2026. Mỗi seed khởi tạo từ đầu, chạy đủ 80 epoch với batch 32, AdamW, AMP FP16, warmup 5 epoch rồi cosine. Giữ dropout 0,20 và label smoothing 0,05. Tắt tăng cường trực tuyến, BlurAug, trọng số theo nguồn và EMA. Chọn checkpoint bằng Macro-F1 validation, ưu tiên loss thấp hơn khi hòa.
 
 | Phiên bản | Clean | Glare | Enriched | Blur |
 |---|---:|---:|---:|---:|
@@ -23,72 +30,84 @@ Macro-F1 (%) trên sáu lớp, trung bình ± độ lệch chuẩn mẫu của b
 | [V7 Clean · bản gốc](experiments/v7/) | 99,45 ± 0,48 | 96,95 ± 0,83 | 87,06 ± 1,08 | 55,79 ± 5,05 |
 | [V7 Lite · bản sửa](experiments/v7_lite/) | 99,08 ± 0,32 | 94,87 ± 4,10 | 84,87 ± 2,85 | 54,22 ± 7,30 |
 | [V8 Clean · RepMSDW](experiments/v8_clean/) | 99,26 ± 0,32 | 98,33 ± 0,55 | 89,58 ± 2,69 | 64,14 ± 6,53 |
+| **[V9 Clean · DropPath 0,05](experiments/v9_clean/)** | **99,72 ± 0,28** | **98,70 ± 0,32** | **91,88 ± 0,82** | **63,65 ± 4,13** |
 
-**V6 Clean** là đối chứng theo kiến trúc nhóm đã chốt. V8 là thí nghiệm bổ sung sau khi đã xem kết quả của các phiên bản trước. [Xem đủ bảy tập](reports/tables/table4_stress_test.md) và [so sánh năm phiên bản](reports/tables/table2_main_comparison.md).
+V6 Clean là đối chứng theo kiến trúc nhóm đã chốt. V8 và V9 là thí nghiệm bổ sung. Vì kết quả Blur của V8 đã được xem trước khi đặt mục tiêu V9, cần thêm tập độc lập để xác nhận khả năng tổng quát hóa.
 
-| Chi phí V8 chưa gộp nhánh | Kết quả |
-|---|---:|
-| Params (M) | 5,5213 |
-| MACs (G), THOP | 1,4873 |
-| Tesla T4, batch 1 (ms/ảnh) | 12,70 ± 0,09 |
-| Validation Macro-F1 (%) | 98,05 ± 0,16 |
+[Bảy tập đánh giá](reports/tables/table4_stress_test.md) · [Sáu phiên bản](reports/tables/table2_main_comparison.md) · [Chênh lệch theo seed](reports/tables/table3_arch_ablation.md) · [F1 từng lớp](reports/tables/table5_per_class_metrics.md)
 
-## 2. Tải checkpoint và lịch sử
+### Tốc độ trên cùng phiên Tesla T4
 
-| Seed | Epoch được chọn | Clean | Glare | Enriched | Blur | Tệp |
+| Mô hình | Params (M) | MACs (G) | Độ trễ (ms/ảnh) |
+|---|---:|---:|---:|
+| V8 gốc, đo lại | 5,5213 | 1,4873 | 12,60 ± 0,07 |
+| V8 deploy, đo lại | 5,5105 | 1,4831 | 11,73 ± 0,08 |
+| V9 gốc | 5,5213 | 1,4873 | 13,17 ± 0,59 |
+| V9 deploy | 5,5105 | 1,4831 | 12,05 ± 0,03 |
+
+Gọi `switch_to_deploy()` trên bản sao ở chế độ eval để gộp các nhánh RepMSDW. Độ trễ V9 giảm 8,52%. Không có nhãn nào thay đổi qua 8.136 lượt dự đoán, gồm cả tập con và tập Blur gộp. [Chi tiết phép đo](reports/tables/deployment.md) dùng batch 1, 100 lượt làm nóng và 300 lượt tính giờ. MACs tính bằng THOP có bộ đếm cho BlurPool. Phiên V8 ban đầu đo 12,70 ± 0,09 ms khi chưa gộp.
+
+### Tải trọng số và lịch sử V9
+
+| Seed | Best epoch | Clean | Glare | Enriched | Blur | Tệp |
 |---:|---:|---:|---:|---:|---:|---|
-| 42 | 55 | 99,44 | 98,33 | 89,49 | 69,49 | [Trọng số](checkpoints/mobilevit_s_v8_seed42_best.pth) · [Lịch sử](histories/mobilevit_s_v8_seed42_history.json) · [Kết quả](evaluation/mobilevit_s_v8_seed42_evaluation.json) |
-| 123 | 50 | 99,44 | 98,89 | 92,32 | 56,86 | [Trọng số](checkpoints/mobilevit_s_v8_seed123_best.pth) · [Lịch sử](histories/mobilevit_s_v8_seed123_history.json) · [Kết quả](evaluation/mobilevit_s_v8_seed123_evaluation.json) |
-| 2026 | 25 | 98,88 | 97,78 | 86,94 | 66,07 | [Trọng số](checkpoints/mobilevit_s_v8_seed2026_best.pth) · [Lịch sử](histories/mobilevit_s_v8_seed2026_history.json) · [Kết quả](evaluation/mobilevit_s_v8_seed2026_evaluation.json) |
+| 42 | 70 | 100,00 | 98,89 | 92,83 | 66,42 | [Best](checkpoints/mobilevit_s_v9_seed42_best.pth) · [Deploy](deploy/mobilevit_s_v9_seed42_deploy.pth) · [JSON](histories/mobilevit_s_v9_seed42_history.json) · [Đánh giá](evaluation/mobilevit_s_v9_seed42_evaluation.json) |
+| 123 | 72 | 99,72 | 98,89 | 91,43 | 58,91 | [Best](checkpoints/mobilevit_s_v9_seed123_best.pth) · [Deploy](deploy/mobilevit_s_v9_seed123_deploy.pth) · [JSON](histories/mobilevit_s_v9_seed123_history.json) · [Đánh giá](evaluation/mobilevit_s_v9_seed123_evaluation.json) |
+| 2026 | 67 | 99,44 | 98,33 | 91,39 | 65,64 | [Best](checkpoints/mobilevit_s_v9_seed2026_best.pth) · [Deploy](deploy/mobilevit_s_v9_seed2026_deploy.pth) · [JSON](histories/mobilevit_s_v9_seed2026_history.json) · [Đánh giá](evaluation/mobilevit_s_v9_seed2026_evaluation.json) |
 
-[240 JSON từng epoch](histories/) · [Lịch sử gộp](histories/all_epochs.json) · [21 dòng theo seed](metrics.csv) · [Trung bình và độ lệch chuẩn](summary.csv) · [SHA-256](ARTIFACTS_SHA256.json)
+[240 JSON theo epoch](histories/) · [Lịch sử gộp](histories/all_epochs.json) · [21 dòng kết quả](metrics.csv) · [Thống kê](summary.csv) · [SHA-256](ARTIFACTS_SHA256.json)
 
-## 3. Chạy thử và huấn luyện
+## 3. Chạy nhanh
 
 | Notebook | Cách dùng |
 |---|---|
-| [01 Train Pipeline](notebooks/01_Train_Pipeline.ipynb) | Trên Kaggle, chọn GPU T4, bật Internet, chọn TRAIN rồi Save Version → Save & Run All. Notebook tải ROI đã khóa, kiểm tra dữ liệu, chạy ba seed và xuất V8_Clean_7splits.zip. |
-| [02 Demo Upload Inspect](notebooks/02_Demo_Upload_Inspect.ipynb) | Chạy trên CPU với ảnh mẫu hoặc chọn UPLOAD trên Colab để thử ảnh riêng. Có sẵn Grad-CAM cho ảnh gốc, chói và hai mức nhòe. |
-| [03 Kết quả V8](notebooks/03_Results_MobileViT_S_V8.ipynb) | Mở ngay trên GitHub. Các bảng và hình đã được lưu, có thể tính lại Macro-F1 ngoại tuyến. |
+| [01 Train Pipeline](notebooks/01_Train_Pipeline.ipynb) | Mặc định VIEW. Trên Kaggle, chọn T4 và bật Internet. Chọn SMOKE để thử lưu, nạp. Chọn TRAIN rồi Save Version → Save & Run All để chạy nền ba seed. Gói đầu ra là V9_Clean_7splits.zip. |
+| [02 Demo Upload Inspect](notebooks/02_Demo_Upload_Inspect.ipynb) | Mở trên Colab, chạy tất cả để xem Grad-CAM trên ảnh mẫu. Chọn UPLOAD = True để dùng ảnh riêng. Có thể chạy trên CPU. |
+| [03 Kết quả V9](notebooks/03_Results_MobileViT_S_V9.ipynb) | Xem ngay bảng và biểu đồ trong GitHub. Chạy lại ngoại tuyến để tính điểm từ ma trận nhầm lẫn V8 và V9. |
 
-Cài cặp torch và torchvision phù hợp trên máy trước khi chạy các lệnh sau ở thư mục gốc. Xem [môi trường Kaggle](environment.json) và [cấu hình](configs/default.yaml).
+Dùng RESUME khi có transfer.json và last.pth của cùng lượt chạy trong Kaggle Input. Checkpoint best và deploy dùng để đánh giá. [Notebook gốc đã chạy trên T4](experiments/v9_clean/21_MobileViT_S_V9_Clean_Kaggle.ipynb) giữ nguyên chế độ TRAIN.
+
+### Cài đặt trên máy
+
+Cài cặp PyTorch và torchvision phù hợp với máy. Tham khảo [môi trường Kaggle](environment.json) và [cấu hình](configs/default.yaml).
 
 ```bash
+git clone https://github.com/lemonsodacute/mobilevit_s_steel_results.git
+cd mobilevit_s_steel_results
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python verify_results.py
 ```
 
-Ví dụ nạp seed 42 bằng CPU với kiểm tra SHA-256 và strict=True.
+Nạp một checkpoint gốc đã kiểm tra SHA-256 và thử bản gộp trên CPU.
 
 ```python
+import copy
 import torch
-from scripts.inspect_v8 import load
+from scripts.inspect_v9 import load
 
 model, checkpoint = load(42)
-x = torch.zeros(2, 3, 224, 224)
+deploy = copy.deepcopy(model).eval().switch_to_deploy()
+x = torch.randn(2, 3, 224, 224)
 with torch.inference_mode():
     print(model(x).shape)                   # (2, 6)
     print(model.extract_features(x).shape)  # (2, 640)
+    torch.testing.assert_close(model(x), deploy(x), rtol=1e-4, atol=1e-4)
 ```
 
-Với một ROI thật, chạy `python scripts/inspect_v8.py roi.png --seed 42`. Kết quả lưu ở `v8_demo.png`. Notebook 01 ở chế độ RESUME cần last.pth từ thư mục làm việc Kaggle. Các tệp best.pth dùng cho đánh giá.
+## 4. Ảnh nhòe và Grad-CAM
 
-## 4. Đọc kết quả Blur
+Blur được tính từ ma trận gộp của hai mức nhòe, mỗi mức 360 ảnh. V9 đạt 72,34% ở 7 px và 53,66% ở 11 px. Seed 123 tăng từ 56,86% lên 58,91% trên Blur gộp. Seed 42 và 2026 giảm. Trong 360 lượt phân loại crazing của ba seed, V9 nhận đúng 3 lượt và nhầm 347 lượt sang rolled-in_scale.
 
-Hai ma trận nhầm lẫn của 360 ảnh 7 px và 360 ảnh 11 px được cộng trước khi tính Macro-F1 từng seed. Điểm trung bình đạt 73,87% ở 7 px và 53,46% ở 11 px. Với crazing, cả ba seed đều không nhận đúng ảnh nào ở 11 px.
+![Grad-CAM V9 trên ảnh NEU, ảnh chói và hai mức nhòe](reports/figures/fig10_gradcam_example.png)
 
-![Ảnh NEU và Grad-CAM của bốn điều kiện trên cùng một ROI](reports/figures/fig10_gradcam_example.png)
+Trên cùng ROI, seed 42 nhận đúng ảnh gốc và ảnh chói nhưng nhầm ở cả hai mức nhòe. Hình chỉ minh họa nhánh sâu tại conv_head. [Ma trận nhầm lẫn](reports/figures/fig06_confusion_matrices_comparison.png) cho biết lỗi trên toàn tập. Để thử ảnh khác, chạy `python scripts/inspect_v9.py roi.png --seed 42`.
 
-Seed 42 nhận đúng crazing trên ảnh gốc. Sau khi làm nhòe, dự đoán chuyển thành rolled-in_scale. Hình minh họa một ROI. Xem [ma trận nhầm lẫn](reports/figures/fig06_confusion_matrices_comparison.png) và [F1 theo lớp](reports/tables/table5_per_class_metrics.md) để đánh giá toàn tập.
+## 5. Mã nguồn và các phiên bản đã lưu
 
-## 5. Cấu trúc và tái lập
-
-- [Mô hình](src/models/mobilevit_s_variants.py), [RepMSDW](src/models/rep_ms_dw.py), [huấn luyện](src/engine/), [tiền xử lý](src/datasets/) và [đánh giá](src/evaluation/).
-- [Thiết kế](DESIGN.md), [giao thức Clean](docs/01_TECHNICAL_DESIGN_AND_CONTRACT.md), [manifest](data/processed/manifests/) và [kiểm tra dữ liệu](reports/tables/v8_data_audit.json).
-- [Báo cáo và năm bảng](reports/) dạng CSV, JSON, Markdown. Chạy `python scripts/generate_all_results.py` và `python scripts/generate_figures.py` để tạo lại bảng và hình tổng hợp. [Mã tạo báo cáo](scripts/build_report.py) cần python-docx, Pillow, reportlab và phông Times New Roman.
-- [Bản V8 gốc](experiments/v8_clean/) giữ nguyên gói nguồn, checkpoint và kết quả Kaggle. Các tệp V8 tại thư mục gốc được kiểm tra với bản lưu này.
-- [V6 Clean](experiments/v6/clean/) · [V6 BlurPool](experiments/v6_blurpool/) · [V7 Clean](experiments/v7/) · [V7 Lite](experiments/v7_lite/) · [Phân tích V6 và V7](experiments/REVIEW_V6_V7.md).
-- [V4](experiments/v4/README_V4.md) · [V5](experiments/v5/) · [V6 có BlurAug](experiments/v6/10_Results_MobileViT_S_V6.ipynb). V6 có BlurAug dùng nhiễu tương tự Test_Blur khi huấn luyện nên được tách khỏi bảng Clean.
+- [Mô hình](src/models/mobilevit_s_variants.py) · [RepMSDW](src/models/rep_ms_dw.py) · [Huấn luyện](src/engine/) · [Đánh giá](src/evaluation/) · [Triển khai](v9_deploy.py).
+- [Giao thức Clean](docs/01_TECHNICAL_DESIGN_AND_CONTRACT.md) · [Manifest](data/processed/manifests/) · [Mã và kết quả Kaggle V9](experiments/v9_clean/). Tạo lại bảng và hình bằng `python scripts/generate_all_results.py` rồi `python scripts/generate_figures.py`.
+- **V8** · [Kết quả và mã gốc](experiments/v8_clean/) · [Notebook kết quả](notebooks/03_Results_MobileViT_S_V8.ipynb) · [Demo](notebooks/v8/02_Demo_Upload_Inspect.ipynb) · [Checkpoint](experiments/v8_clean/results/checkpoints/) · [240 JSON](experiments/v8_clean/results/histories/) · [Báo cáo V8](reports/v8/) · [Toàn bộ repo trước khi cập nhật](https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/4b6b0913267f32b611feefe866cc3f6711c88c7a).
+- [V6 Clean](experiments/v6/clean/) · [V6 BlurPool](experiments/v6_blurpool/) · [V7 Clean](experiments/v7/) · [V7 Lite](experiments/v7_lite/) · [V4](experiments/v4/README_V4.md) · [V5](experiments/v5/) · [V6 có BlurAug](experiments/v6/10_Results_MobileViT_S_V6.ipynb). V6 có BlurAug được tách khỏi bảng Clean.
 
 Mã nguồn dựa trên [pipeline của Kiên](https://github.com/codebypython/vision-attention-ml) theo [giấy phép MIT](LICENSE).

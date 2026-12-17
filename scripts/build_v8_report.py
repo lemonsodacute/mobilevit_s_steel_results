@@ -24,7 +24,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
-R = ROOT / "reports"
+R = ROOT / "reports/v8"
 REPO = "https://github.com/lemonsodacute/mobilevit_s_steel_results"
 K = "https://github.com/codebypython/vision-attention-ml/blob/ddd364af9cc894a3c84a6931490233762fcf962a/src/models/rep_ms_dw.py"
 title = "MobileViT-S V8 Clean trên bề mặt thép"
@@ -192,7 +192,7 @@ text("Bảng 1. Macro-F1 (%) trung bình và độ lệch chuẩn mẫu của ba
 text("Vì sao điểm Blur gộp cần xem theo seed?","Heading 2")
 fig(5,"Hình 1. Mỗi đường nối hai kết quả cùng seed. Số trong ngoặc là thay đổi so với V6 BlurPool.",5.65)
 text("Seed 42 tăng 10,35 điểm, seed 2026 tăng 1,84 điểm và seed 123 giảm 3,46 điểm. Độ lệch chuẩn tăng từ 2,66 lên 6,53 điểm. Với ba lần chạy, mức tăng trung bình chưa đủ để kết luận V8 luôn tốt hơn.")
-text("Nguồn số liệu và mã tái lập của Lê Nguyễn Châu Anh",size=10,link=REPO+"/tree/main/reports/tables")
+text("Nguồn số liệu và mã tái lập của Lê Nguyễn Châu Anh",size=10,link=REPO+"/tree/4b6b0913267f32b611feefe866cc3f6711c88c7a/reports/tables")
 
 section("Cách V8 xử lý một ảnh thép")
 text("Mỗi vùng ảnh 224 × 224 tạo ba kênh đầu vào. Kênh xám giữ độ sáng ban đầu, CLAHE làm rõ tương phản cục bộ, còn Sobel lấy biên sau khi lọc song phương. Bộ chuẩn hóa dùng thống kê đã lưu trong checkpoint của từng seed.")

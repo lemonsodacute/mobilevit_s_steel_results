@@ -1,0 +1,65 @@
+[
+  {
+    "split": "val",
+    "n": 342,
+    "seed42": 97.96,
+    "seed123": 98.23,
+    "seed2026": 97.96,
+    "macro_f1_mean": 98.05,
+    "macro_f1_std": 0.16
+  },
+  {
+    "split": "test_neu_clean",
+    "n": 360,
+    "seed42": 99.44,
+    "seed123": 99.44,
+    "seed2026": 98.88,
+    "macro_f1_mean": 99.26,
+    "macro_f1_std": 0.32
+  },
+  {
+    "split": "test_enriched",
+    "n": 210,
+    "seed42": 89.49,
+    "seed123": 92.32,
+    "seed2026": 86.94,
+    "macro_f1_mean": 89.58,
+    "macro_f1_std": 2.69
+  },
+  {
+    "split": "test_blur_7px",
+    "n": 360,
+    "seed42": 79.09,
+    "seed123": 67.68,
+    "seed2026": 74.85,
+    "macro_f1_mean": 73.87,
+    "macro_f1_std": 5.77
+  },
+  {
+    "split": "test_blur_11px",
+    "n": 360,
+    "seed42": 59.22,
+    "seed123": 44.87,
+    "seed2026": 56.3,
+    "macro_f1_mean": 53.46,
+    "macro_f1_std": 7.59
+  },
+  {
+    "split": "test_blur",
+    "n": 720,
+    "seed42": 69.49,
+    "seed123": 56.86,
+    "seed2026": 66.07,
+    "macro_f1_mean": 64.14,
+    "macro_f1_std": 6.53
+  },
+  {
+    "split": "test_glare",
+    "n": 360,
+    "seed42": 98.33,
+    "seed123": 98.89,
+    "seed2026": 97.78,
+    "macro_f1_mean": 98.33,
+    "macro_f1_std": 0.55
+  }
+]

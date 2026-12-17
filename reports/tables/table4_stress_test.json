@@ -2,64 +2,64 @@
   {
     "split": "val",
     "n": 342,
-    "seed42": 97.96,
-    "seed123": 98.23,
-    "seed2026": 97.96,
-    "macro_f1_mean": 98.05,
-    "macro_f1_std": 0.16
+    "seed42": 98.25,
+    "seed123": 97.66,
+    "seed2026": 98.83,
+    "macro_f1_mean": 98.25,
+    "macro_f1_std": 0.58
   },
   {
     "split": "test_neu_clean",
     "n": 360,
-    "seed42": 99.44,
-    "seed123": 99.44,
-    "seed2026": 98.88,
-    "macro_f1_mean": 99.26,
-    "macro_f1_std": 0.32
+    "seed42": 100.0,
+    "seed123": 99.72,
+    "seed2026": 99.44,
+    "macro_f1_mean": 99.72,
+    "macro_f1_std": 0.28
   },
   {
     "split": "test_enriched",
     "n": 210,
-    "seed42": 89.49,
-    "seed123": 92.32,
-    "seed2026": 86.94,
-    "macro_f1_mean": 89.58,
-    "macro_f1_std": 2.69
+    "seed42": 92.83,
+    "seed123": 91.43,
+    "seed2026": 91.39,
+    "macro_f1_mean": 91.88,
+    "macro_f1_std": 0.82
   },
   {
     "split": "test_blur_7px",
     "n": 360,
-    "seed42": 79.09,
-    "seed123": 67.68,
-    "seed2026": 74.85,
-    "macro_f1_mean": 73.87,
-    "macro_f1_std": 5.77
+    "seed42": 74.01,
+    "seed123": 68.54,
+    "seed2026": 74.46,
+    "macro_f1_mean": 72.34,
+    "macro_f1_std": 3.3
   },
   {
     "split": "test_blur_11px",
     "n": 360,
-    "seed42": 59.22,
-    "seed123": 44.87,
-    "seed2026": 56.3,
-    "macro_f1_mean": 53.46,
-    "macro_f1_std": 7.59
+    "seed42": 57.68,
+    "seed123": 47.56,
+    "seed2026": 55.75,
+    "macro_f1_mean": 53.66,
+    "macro_f1_std": 5.37
   },
   {
     "split": "test_blur",
     "n": 720,
-    "seed42": 69.49,
-    "seed123": 56.86,
-    "seed2026": 66.07,
-    "macro_f1_mean": 64.14,
-    "macro_f1_std": 6.53
+    "seed42": 66.42,
+    "seed123": 58.91,
+    "seed2026": 65.64,
+    "macro_f1_mean": 63.65,
+    "macro_f1_std": 4.13
   },
   {
     "split": "test_glare",
     "n": 360,
-    "seed42": 98.33,
+    "seed42": 98.89,
     "seed123": 98.89,
-    "seed2026": 97.78,
-    "macro_f1_mean": 98.33,
-    "macro_f1_std": 0.55
+    "seed2026": 98.33,
+    "macro_f1_mean": 98.7,
+    "macro_f1_std": 0.32
   }
 ]

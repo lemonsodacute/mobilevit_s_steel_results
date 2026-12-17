@@ -20,7 +20,9 @@ use_enriched_train: true
 use_offline_aug: true
 dropout: 0.2
 recipe:
-  name: v8_clean
+  name: v9_clean
+  drop_path: 0.05
+  drop_path_location: ms_residual_after_project
   repmsdw_stages: [2, 3, 4]
   repmsdw_activation: false
   blurpool: binomial5_stem_binomial3_stages

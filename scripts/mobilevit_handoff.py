@@ -15,7 +15,7 @@ import torch
 from src.engine.epoch_checkpoint import atomic_file, load_last, save_json, save_torch
 from src.models.factory import build_model
 from src.models.mobilevit_s_variants import VARIANTS
-from src.engine.v8 import RECIPE
+from src.engine.v9 import RECIPE
 from macro_f1 import team_scores, team_csv
 
 ROOT = Path(__file__).resolve().parents[1]

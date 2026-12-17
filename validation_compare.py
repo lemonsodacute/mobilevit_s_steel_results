@@ -1,10 +1,10 @@
-"""Compare one locked three-seed experiment with the archived V6 BlurPool validation curves."""
+"""Compare one locked three-seed experiment with the archived V8 Clean validation curves."""
 import csv
 import json
 from pathlib import Path
 from statistics import mean, stdev
 from monitor import analyze
-from scripts.mobilevit_v8_epochs import save_record
+from scripts.mobilevit_v9_epochs import save_record
 
 
 def compare(folder):
@@ -15,10 +15,10 @@ def compare(folder):
         h = json.loads((source/'history.json').read_bytes())
         meta = json.loads((source/'config.json').read_bytes())
         if (h['epoch'] != 80 or meta['seed'] != seed or
-                meta['config']['recipe']['name'] != 'v8_clean' or
+                meta['config']['recipe']['name'] != 'v9_clean' or
                 meta['config']['run_type'] != 'full'):
-            raise ValueError('Expected a completed V8 run')
-        for variant, curve in (('V6 BlurPool',ref[str(seed)]),('V8 Clean',h)):
+            raise ValueError('Expected a completed V9 run')
+        for variant, curve in (('V8 Clean',ref[str(seed)]),('V9 Clean',h)):
             c = analyze(curve)
             late = c['windows'][-1]
             rows.append(dict(variant=variant, seed=seed, best_epoch=c['best_epoch'],

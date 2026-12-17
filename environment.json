@@ -24,7 +24,9 @@
   "use_offline_aug": true,
   "dropout": 0.2,
   "recipe": {
-    "name": "v8_clean",
+    "name": "v9_clean",
+    "drop_path": 0.05,
+    "drop_path_location": "ms_residual_after_project",
     "repmsdw_stages": [
       2,
       3,
@@ -46,7 +48,7 @@
     "ema_decay": 0.0,
     "selection": "model validation macro-F1, then lower validation loss"
   },
-  "model_name": "mobilevit_s_v8",
+  "model_name": "mobilevit_s_v9",
   "run_type": "full",
   "checkpoint_every_epoch": true,
   "optimizer": "AdamW",
@@ -59,7 +61,7 @@
   "torch": "2.14.1+cu130",
   "timm": "1.0.32",
   "opencv": "4.14.0",
-  "code_sha256": "dc0b94f024f0e1e5d053a82dcf7b52155f5880d01e307006a461f071aff5f45e",
+  "code_sha256": "5180eef13db1c1b29f9529db7c27e74bc3ad324f25b2cffb967104aa5837f258",
   "runs": [
     {
       "seed": 42,
@@ -89,7 +91,7 @@
         }
       },
       "epoch": 80,
-      "best_epoch": 55,
+      "best_epoch": 70,
       "physical_batch_size": 32
     },
     {
@@ -120,7 +122,7 @@
         }
       },
       "epoch": 80,
-      "best_epoch": 50,
+      "best_epoch": 72,
       "physical_batch_size": 32
     },
     {
@@ -151,7 +153,7 @@
         }
       },
       "epoch": 80,
-      "best_epoch": 25,
+      "best_epoch": 67,
       "physical_batch_size": 32
     }
   ]

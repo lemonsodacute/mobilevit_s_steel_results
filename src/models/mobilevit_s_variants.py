@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
+from timm.layers import DropPath
 
 from .mobilevit_s import MobileViTS
 from .rep_ms_dw import RepMSDW
@@ -16,6 +17,7 @@ VARIANTS = {
     "v3": "mobilevit_s_ms",
     "v4": "mobilevit_s_ms_se",
     "v8": "mobilevit_s_v8",
+    "v9": "mobilevit_s_v9",
 }
 
 
@@ -66,6 +68,7 @@ class MultiScaleResidual(nn.Module):
     def __init__(self, channels: int) -> None:
         super().__init__()
         self.rep = None
+        self.drop_path = nn.Identity()
         self.local = nn.Conv2d(channels, channels, 3, padding=1, groups=channels, bias=False)
         self.wide = nn.Conv2d(channels, channels, 5, padding=2, groups=channels, bias=False)
         self.project = nn.Sequential(
@@ -85,7 +88,7 @@ class MultiScaleResidual(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Keep BN + SiLU in project instead of introducing a second activation.
         response = self.rep(x) if self.rep is not None else self.local(x) + self.wide(x)
-        return x + self.project(response)
+        return x + self.drop_path(self.project(response))
 
 
 class ResidualCoordinateAttention(nn.Module):
@@ -102,12 +105,12 @@ class MobileViTSVariant(MobileViTS):
     """Same timm backbone, head and Grad-CAM interface as the archived baseline."""
 
     def __init__(self, model_name: str, num_classes: int = 6, dropout: float = 0.2) -> None:
-        if model_name not in (VARIANTS["v2"], VARIANTS["v3"], VARIANTS["v4"], VARIANTS["v8"]):
+        if model_name not in (VARIANTS["v2"], VARIANTS["v3"], VARIANTS["v4"], VARIANTS["v8"], VARIANTS["v9"]):
             raise ValueError(f"Unknown MobileViT-S variant: {model_name}")
         super().__init__(num_classes=num_classes, dropout=dropout)
-        self.use_v8 = model_name == VARIANTS["v8"]
+        self.use_v9 = model_name in (VARIANTS["v8"], VARIANTS["v9"])
         stages = self.backbone.stages
-        if self.use_v8:
+        if self.use_v9:
             # Apply the stronger filter only at the first downsampling.
             self.backbone.stem = anti_alias(self.backbone.stem, (1,4,6,4,1), 16)
             for idx, channels in enumerate((128,256,384,512), start=1):
@@ -124,14 +127,14 @@ class MobileViTSVariant(MobileViTS):
             fusion = getattr(stage[-1], "conv_fusion", None)
             if getattr(getattr(fusion, "conv", None), "out_channels", None) != c:
                 raise RuntimeError("Unexpected MobileViT-S fusion layout. Use timm==1.0.32.")
-            if self.use_v8 or model_name in (VARIANTS["v3"], VARIANTS["v4"]):
+            if self.use_v9 or model_name in (VARIANTS["v3"], VARIANTS["v4"]):
                 stage.add_module("ms", ms[i])
-            if self.use_v8 or model_name in (VARIANTS["v2"], VARIANTS["v4"]):
+            if self.use_v9 or model_name in (VARIANTS["v2"], VARIANTS["v4"]):
                 stage.add_module("se", se[i])
 
-            if self.use_v8:
+            if self.use_v9:
                 stage.add_module("coord", ResidualCoordinateAttention(c))
-        if self.use_v8:
+        if self.use_v9:
             self.fusion = nn.Sequential(
                 nn.LayerNorm(2*sum(channels)),
                 nn.Linear(2*sum(channels), 640, bias=False),
@@ -142,17 +145,19 @@ class MobileViTSVariant(MobileViTS):
             with torch.random.fork_rng(devices=[]):
                 for idx in (2, 3, 4):
                     stages[idx].ms.enable_repmsdw()
+                    if model_name == VARIANTS["v9"]:
+                        stages[idx].ms.drop_path = DropPath(0.05, scale_by_keep=True)
 
     def switch_to_deploy(self):
-        """Fuse a separate eval copy only. Benchmark the unfused training checkpoint."""
-        if not self.use_v8 or self.training:
-            raise RuntimeError("Call eval() on a V8 copy before fusion")
+        """Fuse a separate eval copy only. Keep both deployment and original results."""
+        if not self.use_v9 or self.training:
+            raise RuntimeError("Call eval() on a V9 copy before fusion")
         for idx in (2, 3, 4):
             self.backbone.stages[idx].ms.rep.switch_to_deploy()
         return self.eval()
 
     def extract_features(self, images):
-        if not self.use_v8:
+        if not self.use_v9:
             return super().extract_features(images)
         net = self.backbone
         x = net.stem(images)
@@ -166,7 +171,7 @@ class MobileViTSVariant(MobileViTS):
         return deep + 0.35 * self.fusion(torch.cat(pooled, dim=1))
 
     def forward(self, images):
-        if not self.use_v8:
+        if not self.use_v9:
             return super().forward(images)
         head = self.backbone.head
         return head.fc(head.drop(self.extract_features(images)))

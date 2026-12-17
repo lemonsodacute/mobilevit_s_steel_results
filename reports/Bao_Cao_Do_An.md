@@ -1,95 +1,82 @@
-# MobileViT-S V8 Clean trên bề mặt thép
+# MobileViT-S V9 Clean so với V8
 
-Lê Nguyễn Châu Anh, thực nghiệm phân loại sáu loại khuyết tật
+Blur gộp đạt 63,65 ± 4,13% Macro-F1, chênh -0,49 điểm phần trăm so với V8. Trung bình ba seed còn thiếu 1,35 điểm phần trăm để đạt 65%.
 
-V8 đạt 64,14 ± 6,53% Macro-F1 trên Blur gộp. So với V6 BlurPool, điểm trung bình tăng 2,91 điểm phần trăm nhưng còn cách mốc 65% khoảng 0,86 điểm. Enriched giảm 1,19 điểm. Hai trong ba seed vượt 65% trên Blur.
+## Bốn chỉ số nhóm và ba tập đối chiếu
 
-### Bốn chỉ số của nhóm
+| Tập | Số ảnh | V8 (%) | V9 (%) | Δ (điểm %) |
+| --- | ---: | ---: | ---: | ---: |
+| Clean | 360 | 99,26 ± 0,32 | 99,72 ± 0,28 | +0,46 |
+| Glare | 360 | 98,33 ± 0,55 | 98,70 ± 0,32 | +0,37 |
+| Enriched | 210 | 89,58 ± 2,69 | 91,88 ± 0,82 | +2,30 |
+| Blur | 720 | 64,14 ± 6,53 | 63,65 ± 4,13 | -0,49 |
+| Blur 7 px | 360 | 73,87 ± 5,77 | 72,34 ± 3,30 | -1,54 |
+| Blur 11 px | 360 | 53,46 ± 7,59 | 53,66 ± 5,37 | +0,20 |
+| Validation | 342 | 98,05 ± 0,16 | 98,25 ± 0,58 | +0,20 |
 
-| Phiên bản | Clean | Glare | Enriched | Blur |
-|---|---:|---:|---:|---:|
-| V6 Clean | 99,08 ± 0,42 | 97,05 ± 0,42 | 85,73 ± 1,45 | 58,82 ± 7,20 |
-| V6 BlurPool | 99,54 ± 0,32 | 98,34 ± 0,27 | 90,77 ± 1,79 | 61,23 ± 2,66 |
-| V7 Clean | 99,45 ± 0,48 | 96,95 ± 0,83 | 87,06 ± 1,08 | 55,79 ± 5,05 |
-| V7 Lite | 99,08 ± 0,32 | 94,87 ± 4,10 | 84,87 ± 2,85 | 54,22 ± 7,30 |
-| V8 Clean | 99,26 ± 0,32 | 98,33 ± 0,55 | 89,58 ± 2,69 | 64,14 ± 6,53 |
+Hai cột dùng Macro-F1 của checkpoint gốc, trung bình ± độ lệch chuẩn mẫu (ddof=1) trên seed 42, 123 và 2026. Chênh lệch bằng V9 trừ V8 trước làm tròn. Blur được tính trực tiếp trên 720 dự đoán gộp từ 7 px và 11 px.
 
-Bảng 1. Macro-F1 (%) trung bình và độ lệch chuẩn mẫu của ba seed. V6 Clean là đối chứng đã thống nhất với nhóm. Các phiên bản còn lại là thí nghiệm bổ sung.
+![Hiệu quả theo seed](figures/fig05_blur_by_seed.png)
 
-### Vì sao điểm Blur gộp cần xem theo seed?
+## Blur theo từng seed
 
-![Hình 1. Mỗi đường nối hai kết quả cùng seed. Số trong ngoặc là thay đổi so với V6 BlurPool.](figures/fig05_blur_by_seed.png)
+| Seed | Best V8 | Best V9 | V8 (%) | V9 (%) | Δ (điểm %) | V9 7 px | V9 11 px |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 42 | 55 | 70 | 69,49 | 66,42 | -3,07 | 74,01 | 57,68 |
+| 123 | 50 | 72 | 56,86 | 58,91 | +2,04 | 68,54 | 47,56 |
+| 2026 | 25 | 67 | 66,07 | 65,64 | -0,43 | 74,46 | 55,75 |
 
-Hình 1. Mỗi đường nối hai kết quả cùng seed. Số trong ngoặc là thay đổi so với V6 BlurPool.
+Seed 123 thay đổi từ 56,86% lên 58,91%. Có 1/3 seed tăng điểm. Mỗi lượt đã hoàn tất 80 epoch. Cột Best ghi epoch được chọn bằng Macro-F1 validation, ưu tiên val_loss thấp hơn khi hòa.
 
-Seed 42 tăng 10,35 điểm, seed 2026 tăng 1,84 điểm và seed 123 giảm 3,46 điểm. Độ lệch chuẩn tăng từ 2,66 lên 6,53 điểm. Với ba lần chạy, mức tăng trung bình chưa đủ để kết luận V8 luôn tốt hơn.
+## Lỗi trên ảnh nhòe
 
-[Nguồn số liệu và mã tái lập của Lê Nguyễn Châu Anh](https://github.com/lemonsodacute/mobilevit_s_steel_results/tree/main/reports/tables)
+Trong 360 lượt phân loại ảnh crazing (120 ảnh × 3 seed), V8 nhận đúng 19 lượt và V9 nhận đúng 3 lượt. V9 nhầm 347 lượt thành rolled-in_scale. Riêng seed 123, V9 nhận đúng 0/120 ảnh crazing.
 
-## Cách V8 xử lý một ảnh thép
+| Lớp | V8 TB | V9 TB | Δ (điểm %) | V8 · 123 | V9 · 123 | 123 dễ nhầm thành | Số ảnh |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| crazing | 9,79 | 1,63 | -8,16 | 1,65 | 0,00 | rolled-in_scale | 119 |
+| inclusion | 76,96 | 74,26 | -2,71 | 71,95 | 66,85 | — | 0 |
+| patches | 74,47 | 78,02 | +3,55 | 50,93 | 65,17 | inclusion | 44 |
+| pitted_surface | 62,68 | 67,55 | +4,88 | 53,52 | 62,89 | inclusion | 59 |
+| rolled-in_scale | 65,20 | 64,18 | -1,01 | 68,61 | 63,33 | inclusion | 5 |
+| scratches | 95,75 | 96,28 | +0,54 | 94,51 | 95,20 | inclusion | 11 |
 
-Mỗi vùng ảnh 224 × 224 tạo ba kênh đầu vào. Kênh xám giữ độ sáng ban đầu, CLAHE làm rõ tương phản cục bộ, còn Sobel lấy biên sau khi lọc song phương. Bộ chuẩn hóa dùng thống kê đã lưu trong checkpoint của từng seed.
+Ở seed 123, chênh lệch F1 lớn nhất thuộc lớp patches (+14,24 điểm phần trăm), nhỏ nhất thuộc lớp rolled-in_scale (-5,28 điểm phần trăm). Mỗi lớp có 120 ảnh Blur. Hai cột cuối ghi nhầm lẫn phổ biến nhất của V9 ở seed 123.
 
-![Hình 2. V8 kết hợp nhánh đặc trưng sâu với thống kê của ba tầng MobileViT.](figures/fig01_architecture_overview.png)
+![Ma trận nhầm lẫn](figures/fig06_confusion_matrices_comparison.png)
 
-Hình 2. V8 kết hợp nhánh đặc trưng sâu với thống kê của ba tầng MobileViT.
+Các cột lần lượt là crazing, inclusion, patches, pitted_surface, rolled-in_scale và scratches. Ba seed cùng dự đoán một tập ảnh, vì vậy các ô thể hiện số lượt dự đoán.
 
-### Từ đặc trưng cục bộ đến toàn ảnh
+![F1 theo lớp](figures/fig08_per_class_f1_bar.png)
 
-Các khối MV2 trích xuất kết cấu cục bộ. Trong khối MobileViT, bước unfold sắp lại bản đồ đặc trưng thành các chuỗi. Transformer liên kết các vị trí giữa những vùng ảnh. Bước fold đưa các chuỗi về lưới không gian để ghép với đặc trưng cục bộ.
+![Grad-CAM](figures/fig10_gradcam_example.png)
 
-### Thay đổi so với V6 BlurPool
+Với cùng một ảnh crazing, seed 42 dự đoán đúng trên ảnh gốc và ảnh chói. Dưới nhòe ngang, cả hai dự đoán đều chuyển thành rolled-in_scale. Grad-CAM được lấy tại conv_head của nhánh sâu. Nhánh ghép đặc trưng đa tầng có thể đóng góp thêm vào quyết định.
 
-V8 thay khối đa tỉ lệ ở stages 2, 3 và 4 bằng RepMSDW. Bốn nhánh tích chập theo kênh dùng nhân 3×3, 5×5, 1×5 và 5×1. Mô hình cộng chúng với đường tắt sau BatchNorm và giữ SiLU ở phép chiếu. Các nhánh ngang và dọc có thể học tín hiệu khác hướng. Thí nghiệm này chưa tách riêng tác động của từng nhánh.
+## Tốc độ trước và sau switch_to_deploy()
 
-V8 giữ bộ lọc BlurPool tại năm lần giảm kích thước, SE và Residual Coordinate Attention. Trung bình và độ lệch chuẩn từ ba tầng tạo 768 giá trị. Mô hình chiếu chúng về 640 chiều, nhân 0,35 rồi cộng với đặc trưng sâu trước khi phân loại.
+| Phiên bản | Params (M) | MACs (G) | T4 (ms/ảnh) |
+| --- | ---: | ---: | ---: |
+| V8 gốc · phiên V8 | 5,5213 | 1,4873 | 12,70 ± 0,09 |
+| V8 gốc · đo lại phiên V9 | 5,5213 | 1,4873 | 12,60 ± 0,07 |
+| V8 deploy · đo lại phiên V9 | 5,5105 | 1,4831 | 11,73 ± 0,08 |
+| V9 gốc | 5,5213 | 1,4873 | 13,17 ± 0,59 |
+| V9 deploy | 5,5105 | 1,4831 | 12,05 ± 0,03 |
 
-[Mã RepMSDW của Kiên, codebypython, commit ddd364a (MIT)](https://github.com/codebypython/vision-attention-ml/blob/ddd364af9cc894a3c84a6931490233762fcf962a/src/models/rep_ms_dw.py)
+Trên V9, độ trễ thay đổi -8,52% khi gộp các nhánh RepMSDW trên bản sao đã chuyển sang eval(). Có 0/8136 lượt dự đoán đổi nhãn qua 7 tập × 3 seed. Mẫu Blur được đếm ở cả tập con lẫn tập gộp. Độ lệch logit tuyệt đối lớn nhất trên T4 là 0.000105.
 
-### Chi phí suy luận
+Đo với batch 1, 100 lần làm nóng và 300 lần tính giờ trên mỗi checkpoint. MACs tính bằng THOP có bộ đếm cho BlurPool. Cột T4 dùng trung bình ± độ lệch chuẩn của ba giá trị theo seed. Gộp nhánh là thao tác tối ưu suy luận, thực hiện sau khi chốt trọng số.
 
-Mô hình chưa gộp nhánh có 5,5213 triệu tham số và 1,4873 G MACs theo THOP. Độ trễ Tesla T4 ở batch 1 là 12,70 ± 0,09 ms/ảnh. Đây là phép đo riêng của V8 trên Kaggle.
+## Cách đọc thí nghiệm
 
-## Điều kiện huấn luyện và cách chấm điểm
+![Học qua 80 epoch](figures/fig04_training_dynamics_80ep.png)
 
-Trong 6.600 mẫu huấn luyện ngoại tuyến có 1.938 ảnh gốc và 6.599 mã băm pixel khác nhau. Một cặp ảnh patches trùng nhau trong tập huấn luyện. Kiểm tra theo ảnh gốc và pixel không phát hiện trùng giữa các phân vùng gốc.
+V9 chỉ thêm DropPath 0,05 sau phép chiếu ở nhánh dư đa tỉ lệ của các stage 2, 3 và 4. Khi train, mỗi mẫu có 5% khả năng bỏ qua nhánh này ở từng khối, còn đường tắt vẫn truyền thông tin. Khi đánh giá, mọi nhánh đều hoạt động trước khi gộp.
 
-Mỗi seed học từ đầu 80 epoch với batch 32 và AMP FP16. AdamW dùng tốc độ học 0,001, weight decay 0,0005, warmup 5 epoch rồi cosine đến 0,00001. Hàm mất mát dùng label smoothing 0,05. Ba nguồn có cùng trọng số. Không thêm nhòe, tăng cường trực tuyến, EMA hay dừng sớm.
+Giữ cấu hình V8 với 6.600 ảnh train_aug, fusion_3ch, 224 × 224, khởi tạo từ đầu, dropout 0,20, AdamW, batch 32, AMP FP16, warmup 5 epoch rồi cosine. Không thêm nhòe, tăng cường trực tuyến, EMA hoặc trọng số theo nguồn. Cả ba seed được chốt bằng validation trước khi đánh giá test.
 
-![Hình 3. Dấu chấm thể hiện checkpoint được chọn theo Macro-F1 validation, ưu tiên loss thấp hơn khi hòa.](figures/fig04_training_dynamics_80ep.png)
+Kiểm tra dữ liệu ghi nhận 6.600 dòng train và 6.599 ảnh khác nhau theo mã băm pixel. Một cặp trùng nằm trong tập train. Không phát hiện trùng mã gốc hoặc pixel giữa train, validation, Clean và Enriched. Giữ nguyên manifest của nhóm.
 
-Hình 3. Dấu chấm thể hiện checkpoint được chọn theo Macro-F1 validation, ưu tiên loss thấp hơn khi hòa.
+Đây là so sánh thăm dò trên ba seed. Điểm Blur của V8 đã được biết khi đặt mục tiêu V9, nên cần tập độc lập để xác nhận khả năng tổng quát hóa. Chênh lệch giữa các seed chưa đủ để kết luận nguyên nhân là học thuộc.
 
-### Điểm theo seed trên bảy tập
-
-| Tập | Ảnh | 42 | 123 | 2026 | TB ± SD |
-|---|---:|---:|---:|---:|---:|
-| Validation | 342 | 97,96 | 98,23 | 97,96 | 98,05 ± 0,16 |
-| Clean | 360 | 99,44 | 99,44 | 98,88 | 99,26 ± 0,32 |
-| Enriched | 210 | 89,49 | 92,32 | 86,94 | 89,58 ± 2,69 |
-| Blur 7 px | 360 | 79,09 | 67,68 | 74,85 | 73,87 ± 5,77 |
-| Blur 11 px | 360 | 59,22 | 44,87 | 56,30 | 53,46 ± 7,59 |
-| Blur gộp | 720 | 69,49 | 56,86 | 66,07 | 64,14 ± 6,53 |
-| Glare | 360 | 98,33 | 98,89 | 97,78 | 98,33 ± 0,55 |
-
-Bảng 2. Macro-F1 (%). Các epoch được chọn lần lượt là 55, 50 và 25. Tất cả ba lượt đều chạy hết 80 epoch.
-
-Glare và hai mức nhòe được tạo từ cùng 360 ảnh Clean. Để tính Blur gộp, cộng hai ma trận nhầm lẫn rồi tính Macro-F1 trên 720 dự đoán cho từng seed. Sau đó mới tính trung bình và độ lệch chuẩn mẫu giữa các seed.
-
-## Những lỗi còn lại khi ảnh bị nhòe
-
-So với V6 BlurPool, V8 tăng 1,80 điểm Macro-F1 ở 7 px và 4,67 điểm ở 11 px. Trên Blur gộp, F1 của patches tăng 12,78 điểm và inclusion tăng 10,36 điểm. Riêng crazing giảm từ 16,60% xuống 9,79%.
-
-![Hình 4. Thứ tự lớp trên hai trục giống nhau. Mỗi hàng gồm 60 ảnh được dự đoán bởi ba mô hình.](figures/fig06_confusion_matrices_comparison.png)
-
-Hình 4. Thứ tự lớp trên hai trục giống nhau. Mỗi hàng gồm 60 ảnh được dự đoán bởi ba mô hình.
-
-Trong 360 lượt dự đoán crazing ở cả hai mức nhòe, mô hình đúng 19 lượt và nhầm 284 lượt sang rolled-in_scale. Ở 11 px, không seed nào nhận đúng crazing. Các vết nứt nhỏ có thể mất độ tương phản khi nhòe ngang, trong khi các vết xước dài vẫn còn đủ tín hiệu.
-
-![Hình 5. Ảnh neu_crazing_0001 với seed 42. Khi ảnh nhòe, dự đoán đổi từ crazing sang rolled-in_scale. Grad-CAM biểu diễn nhánh đặc trưng sâu của lớp được dự đoán.](figures/fig10_gradcam_example.png)
-
-Hình 5. Ảnh neu_crazing_0001 với seed 42. Khi ảnh nhòe, dự đoán đổi từ crazing sang rolled-in_scale. Grad-CAM biểu diễn nhánh đặc trưng sâu của lớp được dự đoán.
-
-### Giới hạn và cách sử dụng kết quả
-
-Hướng V8 được chọn sau khi nhóm đã xem các lượt thử trước. Vì vậy, kết quả có giá trị thăm dò. Cần thêm dữ liệu độc lập để kiểm tra độ bền với nhòe trong sản xuất.
+[Dữ liệu cho nhóm](unified_4models/) · [Bộ kết quả gốc](../experiments/v9_clean/results/) · [Báo cáo V8](v8/)

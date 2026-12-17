@@ -54,7 +54,7 @@ def _torch_load_checkpoint(checkpoint_path: str | Path) -> dict[str, Any]:
         raise FileNotFoundError(f"Checkpoint file not found: {path}")
 
     try:
-        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        ckpt = torch.load(path, map_location="cpu", weights_only=True)
     except TypeError:
         ckpt = torch.load(path, map_location="cpu")
 
@@ -80,6 +80,8 @@ def load_model_from_checkpoint(
         model_kwargs["ca_stages"] = tuple(int(s) for s in model_kwargs["ca_stages"])
 
     model = build_model(model_name, **model_kwargs)
+    if ckpt.get("deploy", False):
+        model.eval().switch_to_deploy()
     model.load_state_dict(ckpt["model_state_dict"], strict=True)
     model.to(resolved_device)
     model.eval()
