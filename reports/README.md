@@ -1,6 +1,6 @@
 # Báo cáo MobileViT-S V9 Clean
 
-[Xem trên GitHub](Bao_Cao_Do_An.md) · [HTML](../experiments/v9_clean/V9_vs_V8.html) · [Triển khai](tables/deployment.md) · [Bản lưu V8](v8/)
+[Đọc báo cáo đồ án](Bao_Cao_Do_An.md) · [Tải bản HTML riêng của V9](https://github.com/lemonsodacute/mobilevit_s_steel_results/raw/refs/heads/main/reports/Bao_cao_MobileViT_S_V9_Clean.html) · [So sánh V9 với V8](../experiments/v9_clean/V9_vs_V8.html) · [Triển khai](tables/deployment.md) · [Bản lưu V8](v8/)
 
 | Bảng | Nội dung | Tệp dữ liệu |
 |---|---|---|
